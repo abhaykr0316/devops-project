@@ -3,12 +3,6 @@ pipeline {
 
     stages {
 
-        stage('Clone Repo') {
-            steps {
-                git 'https://github.com/abhaykr0316/devops-project.git'
-            }
-        }
-
         stage('Terraform Init') {
             steps {
                 dir('terraform') {
@@ -38,6 +32,12 @@ pipeline {
                     echo "$ip ansible_user=ubuntu ansible_ssh_private_key_file=/var/lib/jenkins/Linux-Key.pem" >> ansible/inventory
                     """
                 }
+            }
+        }
+
+        stage('Wait for EC2') {
+            steps {
+                sh 'sleep 60'
             }
         }
 
